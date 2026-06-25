@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABCD Clothings</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#080808;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      padding:22px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+      background:rgba(0,0,0,0.45);
+      backdrop-filter:blur(15px);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo{
+      font-family:'Playfair Display',serif;
+      font-size:30px;
+      color:#d4af37;
+      letter-spacing:2px;
+      text-shadow:0 0 20px rgba(212,175,55,0.5);
+    }
+
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      margin-left:28px;
+      font-size:15px;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      color:#d4af37;
+      text-shadow:0 0 12px #d4af37;
+    }
+
+    .hero{
+      min-height:100vh;
+      background:
+        linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.85)),
+        url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1600&q=80");
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      align-items:center;
+      padding:120px 8% 60px;
+    }
+
+    .hero-content{
+      max-width:720px;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .tag{
+      color:#d4af37;
+      letter-spacing:4px;
+      font-size:14px;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+
+    h1{
+      font-family:'Playfair Display',serif;
+      font-size:72px;
+      line-height:1.05;
+      margin-bottom:25px;
+      text-shadow:0 10px 35px rgba(0,0,0,.9);
+    }
+
+    .hero p{
+      font-size:18px;
+      color:#ddd;
+      line-height:1.8;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:15px 34px;
+      border-radius:40px;
+      background:linear-gradient(135deg,#d4af37,#fff1a8);
+      color:#000;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 12px 35px rgba(212,175,55,.35);
+      transition:.35s;
+    }
+
+    .btn:hover{
+      transform:translateY(-6px) scale(1.04);
+      box-shadow:0 20px 50px rgba(212,175,55,.6);
+    }
+
+    section{
+      padding:90px 8%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:55px;
+    }
+
+    .section-title span{
+      color:#d4af37;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      font-size:13px;
+    }
+
+    .section-title h2{
+      font-family:'Playfair Display',serif;
+      font-size:46px;
+      margin-top:10px;
+    }
+
+    .collections{
+      background:#0d0d0d;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:28px;
+    }
+
+    .card{
+      position:relative;
+      height:390px;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 25px 60px rgba(0,0,0,.65);
+      transition:.45s;
+      cursor:pointer;
+    }
+
+    .card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      transition:.6s;
+    }
+
+    .card::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top,rgba(0,0,0,.9),transparent);
+    }
+
+    .card-content{
+      position:absolute;
+      bottom:28px;
+      left:25px;
+      z-index:2;
+    }
+
+    .card-content h3{
+      font-family:'Playfair Display',serif;
+      font-size:30px;
+      color:#fff;
+      text-shadow:0 8px 25px #000;
+    }
+
+    .card-content p{
+      color:#d4af37;
+      margin-top:8px;
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 35px 80px rgba(212,175,55,.22);
+    }
+
+    .card:hover img{
+      transform:scale(1.12);
+    }
+
+    .about{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:50px;
+      align-items:center;
+      background:
+        radial-gradient(circle at top left,rgba(212,175,55,.18),transparent 35%),
+        #080808;
+    }
+
+    .about img{
+      width:100%;
+      border-radius:30px;
+      box-shadow:0 30px 70px rgba(0,0,0,.8);
+    }
+
+    .about h2{
+      font-family:'Playfair Display',serif;
+      font-size:48px;
+      margin-bottom:22px;
+    }
+
+    .about p{
+      color:#ccc;
+      line-height:1.9;
+      margin-bottom:25px;
+    }
+
+    .features{
+      background:#0d0d0d;
+    }
+
+    .feature-box{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      padding:35px;
+      text-align:center;
+      transition:.35s;
+      box-shadow:0 18px 45px rgba(0,0,0,.45);
+    }
+
+    .feature-box:hover{
+      transform:translateY(-10px);
+      border-color:#d4af37;
+      box-shadow:0 25px 55px rgba(212,175,55,.18);
+    }
+
+    .feature-box h3{
+      color:#d4af37;
+      margin-bottom:12px;
+      font-size:22px;
+    }
+
+    .feature-box p{
+      color:#bbb;
+      line-height:1.7;
+    }
+
+    .cta{
+      text-align:center;
+      background:
+        linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=80");
+      background-size:cover;
+      background-position:center;
+    }
+
+    .cta h2{
+      font-family:'Playfair Display',serif;
+      font-size:52px;
+      margin-bottom:20px;
+    }
+
+    .cta p{
+      color:#ddd;
+      margin-bottom:30px;
+      font-size:18px;
+    }
+
+    footer{
+      padding:28px;
+      text-align:center;
+      background:#030303;
+      color:#999;
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(45px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:768px){
+      header{
+        padding:18px 6%;
+      }
+
+      nav{
+        display:none;
+      }
+
+      h1{
+        font-size:45px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .section-title h2,
+      .about h2,
+      .cta h2{
+        font-size:36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">ABCD</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#collections">Collections</a>
+      <a href="#about">About</a>
+      <a href="#shop">Shop</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="tag">Luxury Fashion Brand</div>
+      <h1>Elegance That Defines Your Style</h1>
+      <p>
+        Discover premium clothing crafted for confidence, comfort and class.
+        ABCD Clothings brings rich designs, modern fashion and timeless style together.
+      </p>
+      <a href="#collections" class="btn">Explore Collection</a>
+    </div>
+  </section>
+
+  <section class="collections" id="collections">
+    <div class="section-title">
+      <span>Our Collection</span>
+      <h2>Premium Fashion Picks</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80">
+        <div class="card-content">
+          <h3>Men's Wear</h3>
+          <p>Bold. Premium. Modern.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80">
+        <div class="card-content">
+          <h3>Women's Wear</h3>
+          <p>Elegant Luxury Styles</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80">
+        <div class="card-content">
+          <h3>Street Style</h3>
+          <p>Trendy Everyday Fits</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div>
+      <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80">
+    </div>
+
+    <div>
+      <div class="tag">About ABCD Clothings</div>
+      <h2>Where Fashion Meets Luxury</h2>
+      <p>
+        ABCD Clothings is a premium fashion brand created for people who love clean,
+        classy and rich-looking outfits. Every collection is designed to give a
+        confident and stylish appearance.
+      </p>
+      <a href="#shop" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="features" id="shop">
+    <div class="section-title">
+      <span>Why Choose Us</span>
+      <h2>Luxury In Every Detail</h2>
+    </div>
+
+    <div class="grid">
+      <div class="feature-box">
+        <h3>Premium Quality</h3>
+        <p>Soft fabrics, rich finishing and comfortable fitting for daily luxury.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>Modern Designs</h3>
+        <p>Trendy collections made for young, stylish and confident people.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>Luxury Feel</h3>
+        <p>Every outfit gives a clean, premium and elegant fashion experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Upgrade Your Wardrobe Today</h2>
+    <p>Experience premium fashion with ABCD Clothings.</p>
+    <a href="https://wa.me/919999999999" class="btn">Order on WhatsApp</a>
+  </section>
+
+  <footer>
+    © 2026 ABCD Clothings. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
